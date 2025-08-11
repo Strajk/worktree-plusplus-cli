@@ -1,0 +1,5 @@
+#!/bin/sh
+# Save the original working directory, TODO: There has to be a better way to do this
+ORIGINAL_CWD="$(pwd)"
+export ORIGINAL_CWD
+exec uv run --directory "$(dirname "$0")/../wt" python -m wt "$@"

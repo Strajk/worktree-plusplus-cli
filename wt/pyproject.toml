@@ -1,0 +1,13 @@
+[project]
+name = "wt"
+version = "0.1.0"
+description = "Git worktree management CLI"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.2.1",
+    "rich>=14.0.0",
+]
+
+[project.scripts]
+wt = "wt:cli"

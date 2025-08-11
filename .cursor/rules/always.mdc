@@ -1,0 +1,24 @@
+---
+alwaysApply: true
+---
+
+Keep the codebase simple.
+When updating the code, update also the README.md to keep it up to date.
+
+### Project: wt — Git Worktree CLI
+
+- **purpose**: Lightweight CLI to manage Git worktrees with automation and quality‑of‑life features.
+- **core**: Python 3.12+, `click` for CLI, `rich` for output. Launched via `bin/wt` which runs `python -m wt` using `uv`.
+- **key commands**: `wt new`, `wt list`, `wt remove`, `wt merge`, `wt purge`.
+- **typical flow**: Create a branch-specific worktree, work in isolation, then merge and clean up when done.
+- **design principles**: Simple, safe defaults; clear prompts; minimal side effects.
+- **non-goals**: Being a full Git client; it wraps native `git worktree` operations with guidance and guardrails.
+
+### Requirements and install
+- **requirements**: Python >= 3.12 and `uv`.
+- **install/run**: Add `bin` to PATH, or run: `uv run --directory ./wt python -m wt -- --help`.
+
+### Repository layout
+- `bin/wt`: thin shim to run the tool
+- `wt/`: Python package and entry points (e.g., `wt/__main__.py`)
+- `wt/pyproject.toml`: project metadata and dependencies
